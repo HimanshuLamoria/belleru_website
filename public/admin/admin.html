@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -13,6 +13,7 @@
 <body>
   <section class="login-screen" id="loginScreen">
     <form class="login-card" id="loginForm">
+      <img class="login-logo" src="../images/belleru-logo.png" alt="Belleru" />
       <p class="eyebrow">Belleru CMS</p>
       <h1>Admin Login</h1>
       <label>Email<input type="email" id="loginEmail" required placeholder="admin@belleru.com" /></label>
@@ -24,10 +25,7 @@
 
   <div class="admin-shell hidden" id="adminShell">
     <aside class="sidebar">
-      <a class="admin-brand" href="index.html">
-        <strong>BELLERU</strong>
-        <span>Admin CMS</span>
-      </a>
+      <a class="admin-brand" href="index.html" aria-label="Belleru admin dashboard"><img class="admin-brand-logo" src="../images/belleru-logo.png" alt="Belleru" /><span>Admin CMS</span></a>
       <nav class="admin-nav">
         <button class="active" data-panel="dashboard"><i class="fa-solid fa-chart-line"></i>Dashboard</button>
         <button data-panel="products"><i class="fa-solid fa-gem"></i>Products</button>

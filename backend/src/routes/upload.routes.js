@@ -18,4 +18,10 @@ router.post(
   asyncHandler(uploadController.uploadCategoryImage)
 );
 
+router.post(
+  '/banner-image',
+  requireAdmin,
+  upload.single('image'),
+  asyncHandler(uploadController.uploadBannerImage)
+);
 module.exports = router;

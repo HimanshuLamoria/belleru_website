@@ -141,3 +141,13 @@ pre { background: #171310; border-radius: 12px; color: #f6dfaa; line-height: 1.6
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Brand logo integration */
+.login-logo { height: 138px; justify-self: center; margin: -8px 0 -10px; object-fit: contain; width: min(230px, 72vw); }
+.admin-brand { align-items: start; gap: 8px; }
+.admin-brand-logo { filter: invert(1) brightness(1.9); height: 92px; object-fit: contain; object-position: left center; opacity: 0.94; width: 148px; }
+.admin-brand span { margin-top: -12px; }
+@media (max-width: 700px) {
+  .login-logo { height: 116px; width: min(210px, 72vw); }
+  .admin-brand-logo { height: 78px; width: 132px; }
+}

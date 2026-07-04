@@ -1553,3 +1553,12 @@ h2,
     margin-bottom: 0;
   }
 }
+
+/* Brand logo integration */
+.brand { align-items: center; display: inline-flex; flex-direction: row; width: fit-content; }
+.brand-logo { display: block; height: 58px; max-width: 176px; object-fit: contain; object-position: left center; width: auto; }
+.footer-brand .brand-logo { filter: invert(1) brightness(1.9); height: 86px; max-width: 210px; opacity: 0.92; }
+@media (max-width: 700px) {
+  .brand-logo { height: 48px; max-width: 142px; }
+  .footer-brand .brand-logo { height: 76px; max-width: 184px; }
+}

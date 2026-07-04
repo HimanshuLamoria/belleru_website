@@ -28,5 +28,18 @@ async function uploadCategoryImage(req, res) {
     }
   });
 }
+async function uploadBannerImage(req, res) {
+  if (!req.file) throw new ApiError(400, 'Image is required');
 
-module.exports = { uploadProductImages, uploadCategoryImage };
+  const upload = await s3Service.uploadImage(req.file, 'banners');
+
+  res.status(201).json({
+    success: true,
+    data: {
+      url: upload.url,
+      file: upload
+    }
+  });
+}
+
+module.exports = { uploadProductImages, uploadCategoryImage, uploadBannerImage };

@@ -290,8 +290,6 @@ async function uploadViaFirebaseStorage(files, folder) {
 }
 
 async function uploadFiles(files, folder) {
-  if (folder === 'banners') return uploadViaFirebaseStorage(files, folder);
-
   if (!await getAdminAuthToken()) throw new Error('Admin session expired. Please log in again.');
 
   const fileList = await Promise.all(Array.from(files || []).map(async (file) => {
@@ -306,12 +304,13 @@ async function uploadFiles(files, folder) {
 
   const formData = new FormData();
   const isCategory = folder === 'categories';
-  fileList.forEach((file) => formData.append(isCategory ? 'image' : 'images', file));
+  const isBanner = folder === 'banners';
+  fileList.forEach((file) => formData.append(isCategory || isBanner ? 'image' : 'images', file));
 
   try {
-    const endpoint = isCategory ? '/uploads/category-image' : '/uploads/product-images';
+    const endpoint = isCategory ? '/uploads/category-image' : (isBanner ? '/uploads/banner-image' : '/uploads/product-images');
     const result = await apiRequest(endpoint, { method: 'POST', body: formData });
-    return isCategory ? [result.data.url] : result.data.urls;
+    return isCategory || isBanner ? [result.data.url] : result.data.urls;
   } catch (error) {
     if (isBackendUnavailable(error)) {
       toast('Backend unavailable. Uploading with Firebase Storage instead.');

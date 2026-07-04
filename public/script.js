@@ -394,6 +394,7 @@ function applyProductFilter(filter = currentProductFilter()) {
   const upload = $('#heroUpload');
   const slides = $$('.hero-slide');
   const dots = $$('#heroDots button');
+  const db = window.BelleruFirebase?.db || (window.firebase?.firestore ? firebase.firestore() : null);
   if (!slider || !slides.length || !dots.length) return;
 
   let activeIndex = 0;
@@ -408,6 +409,15 @@ function applyProductFilter(filter = currentProductFilter()) {
   function startCarousel() {
     window.clearInterval(timer);
     timer = window.setInterval(() => showSlide(activeIndex + 1), 3600);
+  }
+
+  function applyBanners(banners) {
+    banners.slice(0, slides.length).forEach((banner, index) => {
+      if (!banner.image || !slides[index]) return;
+      slides[index].src = banner.image;
+      slides[index].alt = banner.title || `Belleru hero banner ${index + 1}`;
+    });
+    showSlide(0);
   }
 
   dots.forEach((dot, index) => {
@@ -436,6 +446,15 @@ function applyProductFilter(filter = currentProductFilter()) {
     startCarousel();
     if (files.length) showToast(`${files.length} hero photo${files.length > 1 ? 's' : ''} loaded`);
   });
+
+  if (db) {
+    db.collection('banners').orderBy('sortOrder', 'asc').onSnapshot((snapshot) => {
+      const banners = snapshot.docs
+        .map((doc) => ({ id: doc.id, ...doc.data() }))
+        .filter((banner) => (banner.status || 'active') === 'active');
+      if (banners.length) applyBanners(banners);
+    }, (error) => console.warn('Unable to load live banners', error));
+  }
 
   showSlide(0);
   startCarousel();

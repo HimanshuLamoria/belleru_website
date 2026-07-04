@@ -10,10 +10,26 @@ const { notFound, errorHandler } = require('./middleware/error.middleware');
 const app = express();
 
 app.use(helmet());
+function isAllowedCorsOrigin(origin) {
+  if (!origin) return true;
+  if (origin === 'null' && config.nodeEnv !== 'production') return true;
+  if (config.corsOrigins.includes(origin)) return true;
+
+  if (config.nodeEnv !== 'production') {
+    try {
+      const url = new URL(origin);
+      return ['localhost', '127.0.0.1', '::1'].includes(url.hostname);
+    } catch (error) {
+      return false;
+    }
+  }
+
+  return false;
+}
+
 app.use(cors({
   origin(origin, callback) {
-    const isLocalFile = origin === 'null' && config.nodeEnv !== 'production';
-    if (!origin || isLocalFile || config.corsOrigins.includes(origin)) return callback(null, true);
+    if (isAllowedCorsOrigin(origin)) return callback(null, true);
     return callback(new Error('Not allowed by CORS'));
   },
   credentials: true
